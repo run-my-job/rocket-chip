@@ -8,24 +8,15 @@ name: Mill Continuous Integration
 env:
   USER: runner
 
-on:
-  push:
-    branches:
-      - dev
-      - master
-  pull_request:
-    branches:
-      - dev
-      - master
-      - chisel3_port
-
+on: push
 jobs:
   riscv-test:
     name: riscv-tests
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
-        config: [DefaultConfig, DefaultBufferlessConfig, DefaultRV32Config, TinyConfig, DefaultFP16Config, DefaultBConfig, DefaultRV32BConfig]
+        config: [DefaultConfig, DefaultBufferlessConfig, DefaultRV32Config, 
+              TinyConfig, DefaultFP16Config, DefaultBConfig, DefaultRV32BConfig]
     steps:
       - uses: actions/checkout@v2
         with:
@@ -45,10 +36,14 @@ jobs:
 
   emulator:
     name: emulator
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
-        config: [DefaultSmallConfig, DualBankConfig, DualChannelConfig, DualChannelDualBankConfig, RoccExampleConfig, Edge128BitConfig, Edge32BitConfig, QuadChannelBenchmarkConfig, EightChannelConfig, DualCoreConfig, MemPortOnlyConfig, MMIOPortOnlyConfig, CloneTileConfig, HypervisorConfig]
+        config: [DefaultSmallConfig, DualBankConfig, DualChannelConfig, 
+              DualChannelDualBankConfig, RoccExampleConfig, Edge128BitConfig, 
+              Edge32BitConfig, QuadChannelBenchmarkConfig, EightChannelConfig, 
+              DualCoreConfig, MemPortOnlyConfig, MMIOPortOnlyConfig, 
+              CloneTileConfig, HypervisorConfig]
     steps:
       - uses: actions/checkout@v2
         with:
@@ -68,7 +63,7 @@ jobs:
 
   riscv-arch-test:
     name: riscv-arch-test
-    runs-on: [self-hosted, linux]
+    runs-on: puzl-ubuntu-latest
     if: ${{ false }}  # disable for now, I prefer adding firesim-based simulation framework in the future.
     strategy:
       matrix:
@@ -93,10 +88,13 @@ jobs:
 
   jtag-dtm-test:
     name: jtag-dtm-test
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix:
-        config: ["freechips.rocketchip.system.WithJtagDTMSystem_freechips.rocketchip.system.DefaultConfig", "freechips.rocketchip.system.WithJtagDTMSystem_freechips.rocketchip.system.DefaultRV32Config", "freechips.rocketchip.system.WithJtagDTMSystem_freechips.rocketchip.system.WithDebugSBASystem_freechips.rocketchip.system.DefaultConfig", "freechips.rocketchip.system.WithJtagDTMSystem_freechips.rocketchip.system.WithDebugSBASystem_freechips.rocketchip.system.DefaultRV32Config"]
+        config: ["freechips.rocketchip.system.WithJtagDTMSystem_freechips.rocketchip.system.DefaultConfig",
+          "freechips.rocketchip.system.WithJtagDTMSystem_freechips.rocketchip.system.DefaultRV32Config",
+          "freechips.rocketchip.system.WithJtagDTMSystem_freechips.rocketchip.system.WithDebugSBASystem_freechips.rocketchip.system.DefaultConfig",
+          "freechips.rocketchip.system.WithJtagDTMSystem_freechips.rocketchip.system.WithDebugSBASystem_freechips.rocketchip.system.DefaultRV32Config"]
     steps:
       - uses: actions/checkout@v2
         with:
